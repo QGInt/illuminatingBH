@@ -713,7 +713,7 @@ establishes that neither ",
     FractionBox["567", "500"], "]"}], TraditionalForm]],ExpressionUUID->
   "4cf8b83b-b037-4606-b266-7d45705bab3a"],
  ", while {False, False} confirms that the boundary derivatives are strictly \
-positive at the chosen admissible test point. on either boundary."
+positive at the chosen admissible test point on either boundary."
 }], "Text",
  CellChangeTimes->{{4.0052542413257594`*^9, 4.005254241812251*^9}, {
   4.005254309013006*^9, 4.005254510865885*^9}},
@@ -1079,7 +1079,7 @@ Cell[TextData[{
  Cell[BoxData[
   FormBox["c", TraditionalForm]],ExpressionUUID->
   "f1d7160d-7c9a-41c9-93a2-3602504da2be"],
- ". ds it in powers of ",
+ ". It then expands it in powers of ",
  Cell[BoxData[
   FormBox["a", TraditionalForm]],ExpressionUUID->
   "38858e7d-c71f-4195-8dbe-8ecc4e855aab"],
