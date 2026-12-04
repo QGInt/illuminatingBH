@@ -1,0 +1,1451 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 13.3' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[     53366,       1443]
+NotebookOptionsPosition[     47360,       1336]
+NotebookOutlinePosition[     50206,       1402]
+CellTagsIndexPosition[     50163,       1399]
+WindowTitle->Supplementary Material - Myers-Perry Binaries
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["Supplementary Material", "Title",ExpressionUUID->"aebaa972-361b-4152-b4e3-b4f45a47c0f5"],
+
+Cell["\<\
+From Ergoregion Mergers to Illuminating Cavities in Five-Dimensional \
+Myers-Perry Binaries\
+\>", "Subtitle",
+ CellChangeTimes->{{4.0052257990829463`*^9, 4.005225804971778*^9}, {
+  4.0052376813978662`*^9, 
+  4.0052376842577057`*^9}},ExpressionUUID->"535d33ae-cdb5-4194-8e6f-\
+2cdaa3a5fc99"],
+
+Cell["\<\
+Enrique Mier-Alonso, Maria J. Rodriguez and Samuel Rosende Herrero\
+\>", "AuthorLine",ExpressionUUID->"0961943e-a322-46fd-9c87-5e8ec2114e23"],
+
+Cell["\<\
+This companion notebook provides exact symbolic checks supporting two results \
+of the accompanying paper: the sharp bound on the off-axis ergoregion merger \
+angle (Appendix A) and the positivity of the radial derivative of H/G used to \
+exclude pure azimuthal null Killing geodesics (Appendix C.2). All \
+calculations are performed using exact arithmetic and can be reproduced by \
+evaluating the input cells sequentially in a fresh Mathematica kernel. The \
+remaining analytical arguments are presented in the manuscript.
+\
+\>", "Text",
+ CellChangeTimes->{{4.005237906445738*^9, 4.0052379216807957`*^9}, {
+   4.0052522724129796`*^9, 4.0052522739637175`*^9}, {4.0052523897943587`*^9, 
+   4.005252407175893*^9}, {4.0052524533606386`*^9, 4.005252454336854*^9}, 
+   4.005252634096141*^9},
+ TextJustification->1.,ExpressionUUID->"a503a6d6-6a64-4541-ae70-99648362025f"],
+
+Cell[CellGroupData[{
+
+Cell["1  Geometric conventions", "Section",
+ CellChangeTimes->{{4.0052526572060432`*^9, 
+  4.0052526593102927`*^9}},ExpressionUUID->"8a3dbeba-1108-46af-b153-\
+734c8709d808"],
+
+Cell[TextData[{
+ "We adopt the geometric conventions of the manuscript. The two centers are \
+located at ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"\[Zeta]", "=", "\[PlusMinus]", 
+    FractionBox["1", "2"]}], TraditionalForm]],ExpressionUUID->
+  "6002f784-3806-4209-bd5c-61917a1e10a2"],
+ ", with distances ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["\[Sigma]", "1"], TraditionalForm]],ExpressionUUID->
+  "5f2efa9c-a0e6-4a39-8f2e-f0cc2b3830d9"],
+ " and ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["\[Sigma]", "2"], TraditionalForm]],ExpressionUUID->
+  "7c27ba7f-f45c-4171-a601-daaae44f9f8b"],
+ " in the rescaled three-dimensional base. The harmonic functions ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"U", "=", 
+    FractionBox["1", 
+     SubscriptBox["\[Sigma]", "1"]], "+", 
+    FractionBox["1", 
+     SubscriptBox["\[Sigma]", "2"]]}], TraditionalForm]],ExpressionUUID->
+  "29e3cce2-b007-4243-b4fc-261ab120f2f6"],
+ " and ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"V", "=", 
+    SubscriptBox["\[Sum]", "i"], 
+    FractionBox[
+     RowBox[{
+      SubscriptBox["j", "i"], "(", "\[Zeta]", "-", 
+      SubscriptBox["\[Zeta]", "i"], ")"}], 
+     SuperscriptBox[
+      SubscriptBox["\[Sigma]", "i"], "3"]]}], TraditionalForm]],
+  ExpressionUUID->"a90dc3e5-8001-4727-ad12-b3a71131695a"],
+ " define the ergosurface level function ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"K", "=", 
+    FractionBox["U", "2"], "-", 
+    FractionBox["V", "U"]}], TraditionalForm]],ExpressionUUID->
+  "eb761544-7938-4146-b413-25bdd85e4b03"],
+ ", with the ergosurface determined by ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"K", "=", "d"}], TraditionalForm]],ExpressionUUID->
+  "28d2143c-a176-4f4a-98d5-c86d97e7a104"],
+ ".\n\nWe use the prolate coordinates ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"\[Lambda]", "=", 
+    SubscriptBox["\[Sigma]", "1"], "+", 
+    SubscriptBox["\[Sigma]", "2"]}], TraditionalForm]],ExpressionUUID->
+  "dc1f4c31-0051-4884-b6f3-e0c7b3889fef"],
+ " and ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"\[Mu]", "=", 
+    SubscriptBox["\[Sigma]", "1"], "-", 
+    SubscriptBox["\[Sigma]", "2"]}], TraditionalForm]],ExpressionUUID->
+  "051e73ae-e19b-42e7-b5ad-95ce07c409b6"],
+ ", together with the spin combinations ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"A", "=", 
+    SubscriptBox["j", "1"], "+", 
+    SubscriptBox["j", "2"]}], TraditionalForm]],ExpressionUUID->
+  "c3fa0a59-6ed7-49d6-aafa-415962b6b28b"],
+ " and ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"B", "=", 
+    SubscriptBox["j", "2"], "-", 
+    SubscriptBox["j", "1"]}], TraditionalForm]],ExpressionUUID->
+  "50c0a88f-93ef-484e-bd37-bdb3dab9ad0f"],
+ ". Regularity requires",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"|", "A", "|", "+", "|", "B", "|", "<", "1"}], TraditionalForm]],
+  ExpressionUUID->"1ad1231d-0949-4489-a6d8-0c31bda5d1d7"],
+ ". The calculations below use the corresponding rational expressions in \
+these variables.\n"
+}], "Text",
+ CellChangeTimes->{{4.0052523264386053`*^9, 4.0052523322010527`*^9}, {
+  4.0052527030239334`*^9, 4.005252815548685*^9}, {4.0052528552335405`*^9, 
+  4.0052528878156576`*^9}},
+ TextJustification->1.,ExpressionUUID->"5091b58d-3691-4ac4-9d24-2c5320e4660c"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["2  Off-axis merger-angle bound  |  Appendix A", "Section",ExpressionUUID->"61881c81-204c-45ec-b19e-5ed1f8f4af0e"],
+
+Cell["2.1  Hessian and merger-angle function", "GuideHeading",ExpressionUUID->"6b5e9cbe-78d5-40e3-ae3d-3304b2c057aa"],
+
+Cell[TextData[{
+ "At an off-axis merger, the meridional Hessian of ",
+ Cell[BoxData[
+  FormBox["K", TraditionalForm]],ExpressionUUID->
+  "18b19c41-e332-4729-abc3-056fd7147254"],
+ " has one positive and one negative eigenvalue. The merger angle satisfies \
+",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SuperscriptBox["tan", "2"], "(", 
+    SubscriptBox["\[CapitalTheta]", "off"], ")", "=", "-", 
+    FractionBox[
+     RowBox[{"4", "det", "(", 
+      SubscriptBox["H", "mer"], ")"}], 
+     RowBox[{"(", "Tr", 
+      SubscriptBox["H", "mer"], 
+      SuperscriptBox[")", "2"]}]]}], TraditionalForm]],ExpressionUUID->
+  "3abe04fe-0d97-42ef-9c7a-00fc5f3b5353"],
+ ". Since ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"0", "<", 
+    SubscriptBox["\[CapitalTheta]", "off"], "<", "90", "\[Degree]"}], 
+   TraditionalForm]],ExpressionUUID->"921d0070-35cb-45ba-9f0e-fa14472295ae"],
+ ", maximizing the angle is equivalent to maximizing the rational function ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"M", "(", "\[Lambda]", ",", "\[Mu]", ")"}], TraditionalForm]],
+  ExpressionUUID->"484b1bc8-6b59-406e-b0aa-ba1b876064d6"],
+ " defined below.\n\nThe critical-point values ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["A", "c"], TraditionalForm]],ExpressionUUID->
+  "36e8db70-3a84-40d4-93dd-f0b7f0776b23"],
+ " and ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["B", "c"], TraditionalForm]],ExpressionUUID->
+  "cd403182-3f80-4bcb-830e-ad484b3d0310"],
+ " have already been substituted into ",
+ Cell[BoxData[
+  FormBox["M", TraditionalForm]],ExpressionUUID->
+  "bff9901e-bc5f-4670-bc53-c351141e1a9d"],
+ ". The Hessian derivatives used to obtain this expression are evaluated at \
+fixed ",
+ Cell[BoxData[
+  FormBox["A", TraditionalForm]],ExpressionUUID->
+  "b451150f-dfc8-442d-92a5-90aafe50d607"],
+ " and ",
+ Cell[BoxData[
+  FormBox["B", TraditionalForm]],ExpressionUUID->
+  "c26eaab2-479d-4655-9fcd-91840046d543"],
+ ", before imposing those relations.\n"
+}], "Text",
+ CellChangeTimes->{{4.0052466428913975`*^9, 4.005246644860099*^9}, {
+  4.005252927074355*^9, 4.0052530848104973`*^9}},
+ TextJustification->1.,ExpressionUUID->"a77f1fda-73ee-45d9-91b7-ee1d29b892eb"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"ClearAll", "[", 
+   RowBox[{
+   "\[Lambda]", ",", "\[Mu]", ",", "M", ",", "Splus", ",", "Sminus", ",", 
+    "endpoint", ",", "W32"}], "]"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"M", "=", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"3", " ", 
+       SuperscriptBox["\[Lambda]", "2"], " ", 
+       RowBox[{"(", 
+        RowBox[{
+         SuperscriptBox["\[Lambda]", "2"], "-", "1"}], ")"}], " ", 
+       RowBox[{"(", 
+        RowBox[{"1", "-", 
+         SuperscriptBox["\[Mu]", "2"]}], ")"}], 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{
+          SuperscriptBox["\[Lambda]", "2"], " ", 
+          RowBox[{"(", 
+           RowBox[{
+            SuperscriptBox["\[Lambda]", "2"], "-", "1"}], ")"}], " ", 
+          SuperscriptBox[
+           RowBox[{"(", 
+            RowBox[{
+             SuperscriptBox["\[Lambda]", "2"], "-", "3"}], ")"}], "2"]}], "+", 
+         RowBox[{
+          SuperscriptBox["\[Mu]", "2"], " ", 
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"-", "5"}], " ", 
+             SuperscriptBox["\[Lambda]", "6"]}], "+", 
+            RowBox[{"47", " ", 
+             SuperscriptBox["\[Lambda]", "4"]}], "+", 
+            RowBox[{"45", " ", 
+             SuperscriptBox["\[Lambda]", "2"]}], "+", "9"}], ")"}]}]}], 
+        ")"}]}], ")"}], "/", 
+     RowBox[{"(", 
+      RowBox[{
+       SuperscriptBox[
+        RowBox[{"(", 
+         RowBox[{
+          SuperscriptBox["\[Lambda]", "2"], "-", "3"}], ")"}], "2"], 
+       SuperscriptBox[
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{
+           SuperscriptBox["\[Lambda]", "2"], 
+           RowBox[{"(", 
+            RowBox[{
+             SuperscriptBox["\[Lambda]", "2"], "-", "1"}], ")"}]}], "+", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"3", " ", 
+              SuperscriptBox["\[Lambda]", "2"]}], "+", "1"}], ")"}], " ", 
+           SuperscriptBox["\[Mu]", "2"]}]}], ")"}], "2"]}], ")"}]}]}], ";"}], 
+  "\[IndentingNewLine]"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"Splus", "=", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"3", " ", 
+         SuperscriptBox["\[Lambda]", "3"]}], "+", 
+        SuperscriptBox["\[Lambda]", "2"], "+", 
+        RowBox[{"3", " ", "\[Lambda]"}], "-", "3"}], ")"}], " ", 
+      SuperscriptBox["\[Mu]", "2"]}], "+", 
+     RowBox[{"2", " ", "\[Lambda]", " ", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"2", " ", 
+         SuperscriptBox["\[Lambda]", "3"]}], "-", 
+        SuperscriptBox["\[Lambda]", "2"], "+", "3"}], ")"}], " ", "\[Mu]"}], 
+     "+", 
+     RowBox[{
+      SuperscriptBox["\[Lambda]", "2"], 
+      RowBox[{"(", 
+       RowBox[{"\[Lambda]", "+", "1"}], ")"}], " ", 
+      RowBox[{"(", 
+       RowBox[{
+        SuperscriptBox["\[Lambda]", "2"], "-", "3"}], ")"}]}]}]}], ";"}], 
+  "\[IndentingNewLine]"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"Sminus", "=", 
+    RowBox[{"Expand", "[", 
+     RowBox[{"Splus", "/.", " ", 
+      RowBox[{"\[Lambda]", "->", 
+       RowBox[{"-", "\[Lambda]"}]}]}], "]"}]}], ";"}], 
+  "\[IndentingNewLine]"}], "\n", 
+ RowBox[{
+  RowBox[{"endpoint", "=", 
+   RowBox[{
+    RowBox[{"12", " ", 
+     SuperscriptBox["\[Lambda]", "10"]}], "+", 
+    RowBox[{"21", " ", 
+     SuperscriptBox["\[Lambda]", "8"]}], "-", 
+    RowBox[{"20", " ", 
+     SuperscriptBox["\[Lambda]", "6"]}], "-", 
+    RowBox[{"18", " ", 
+     SuperscriptBox["\[Lambda]", "4"]}], "-", "27"}]}], ";"}]}], "Input",
+ CellFrame->{{2, 0}, {0, 0}},
+ CellChangeTimes->{{4.005226147487641*^9, 4.0052261597849035`*^9}, {
+  4.005226200720315*^9, 4.0052263519104233`*^9}},
+ CellLabel->
+  "In[441]:=",ExpressionUUID->"ee2ac1cc-3817-4a29-bacc-eff06bb10078"],
+
+Cell[TextData[{
+ "2.2  Admiss",
+ StyleBox["ible param",
+  FontColor->RGBColor[
+   0.179995422293431, 0.37000076295109485`, 0.4299992370489052]],
+ "eter domain"
+}], "GuideHeading",ExpressionUUID->"294f5246-78e7-41af-9617-d708d7c2a94e"],
+
+Cell[TextData[{
+ "The initialization cell defines ",
+ Cell[BoxData[
+  FormBox["M", TraditionalForm]],ExpressionUUID->
+  "e8b32414-3ca6-4cb2-a80e-b257974f49fd"],
+ " as the rational function obtained in Appendix A.1, together with the \
+polynomial regularity boundaries ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["S", "+"], TraditionalForm]],
+  FormatType->TraditionalForm,ExpressionUUID->
+  "44233789-41fc-4060-b492-2ceb1a422e0e"],
+ " and ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["S", "-"], TraditionalForm]],
+  FormatType->TraditionalForm,ExpressionUUID->
+  "941f952c-2c1f-4e01-9067-796995bb42ed"],
+ " derived in Appendix A.2. The latter is obtained from ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["S", "+"], TraditionalForm]],
+  FormatType->TraditionalForm,ExpressionUUID->
+  "500d2ca3-903d-4fd7-910c-6d846b13a197"],
+ " by ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"\[Lambda]", "\[RightArrow]", "-", "\[Lambda]"}], 
+   TraditionalForm]],ExpressionUUID->"245ae5d8-7a44-438e-b9d6-c018600f6875"],
+ ". For ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"\[Mu]", ">", "0"}], TraditionalForm]],ExpressionUUID->
+  "ddff21e8-5e04-47dd-be2d-f0d88cd4e989"],
+ ", the admissible region lies between their positive roots, ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubscriptBox["\[Mu]", "-"], "(", "\[Lambda]", ")", "<", "\[Mu]", "<", 
+    SubscriptBox["\[Mu]", "+"], "(", "\[Lambda]", ")"}], TraditionalForm]],
+  ExpressionUUID->"311ce2ac-2d52-4d57-8214-9119dcdcac59"],
+ ".\n\nThe polynomial endpoint, denoted by ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"P", "(", "\[Lambda]", ")"}], TraditionalForm]],ExpressionUUID->
+  "08a7e7ff-68af-4186-9d08-e4a336b7b347"],
+ " in Appendix A.2, is obtained by eliminating ",
+ Cell[BoxData[
+  FormBox["\[Mu]", TraditionalForm]],ExpressionUUID->
+  "75173041-ed21-4376-8a05-5581edfb6d17"],
+ " from ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubscriptBox["S", "+"], "=", 
+    SubscriptBox["S", "-"], "=", "0"}], TraditionalForm]],ExpressionUUID->
+  "4d36c4b5-4151-46c1-8913-b14ead5f9425"],
+ ". Its unique root ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["\[Lambda]", "b"], TraditionalForm]],ExpressionUUID->
+  "778f0111-bcb1-4886-8c42-c5b2a623284e"],
+ " in ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"(", "1", ",", 
+    SqrtBox["3"], ")"}], TraditionalForm]],ExpressionUUID->
+  "4d616952-610e-4d79-ade0-46d533a62e9c"],
+ " determines where the two admissible boundaries meet. Their existence and \
+ordering are established analytically in the manuscript. For the exact \
+root-counting tests below, we use the rational upper bound ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubscriptBox["\[Lambda]", "b"], "<", 
+    FractionBox["567", "500"], "=", "1.134"}], TraditionalForm]],
+  ExpressionUUID->"5c3098a2-efea-433b-97f5-a7619ba06559"],
+ "."
+}], "Text",
+ CellChangeTimes->{{4.005237213537177*^9, 4.0052372411935*^9}, {
+  4.005253854066928*^9, 4.005253854860442*^9}, {4.005253916605797*^9, 
+  4.005254053876339*^9}},
+ TextJustification->1.,ExpressionUUID->"e93f19da-64fe-467a-96a5-480608d570c1"],
+
+Cell["2.3  Exact boundary monotonicity test", "GuideHeading",ExpressionUUID->"dd984826-5a9b-4ed9-a2a4-06c1a842c2a2"],
+
+Cell[TextData[{
+ "We verify the monotonicity of ",
+ Cell[BoxData[
+  FormBox["M", TraditionalForm]],ExpressionUUID->
+  "e3edfb31-6864-4c85-bd09-07ed08990abe"],
+ " along the two admissible regularity boundaries. On ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["S", "-"], TraditionalForm]],ExpressionUUID->
+  "dbdfd1c6-3e04-4cd5-9d87-970f1b6babb8"],
+ " = 0, the code first constructs the numerator ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["N", "-"], TraditionalForm]],
+  FormatType->TraditionalForm,ExpressionUUID->
+  "38369ac0-9a37-467f-8d9a-a372867518d6"],
+ " of the boundary derivative ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    FractionBox[
+     RowBox[{"d", "M"}], 
+     RowBox[{"d", "\[Lambda]"}]], "=", 
+    FractionBox[
+     RowBox[{
+      SubscriptBox["M", "\[Lambda]"], 
+      SubscriptBox["S", "\[Mu]"], "-", 
+      SubscriptBox["M", "\[Mu]"], 
+      SubscriptBox["S", "\[Lambda]"]}], 
+     SubscriptBox["S", "\[Mu]"]]}], TraditionalForm]],ExpressionUUID->
+  "fd1459ff-9dbf-49a4-b4fd-65e34f463998"],
+ ". Using Resultant, we eliminate \[Mu] from ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubscriptBox["N", "-"], "=", 
+    RowBox[{
+     SubscriptBox["S", "-"], "=", "0"}]}], TraditionalForm]],
+  FormatType->TraditionalForm,ExpressionUUID->
+  "18ccbe12-069d-44a0-8490-b90e6b8f30f3"],
+ ", and FactorList extracts the unique degree-32 factor ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"W", "(", "\[Lambda]", ")"}], TraditionalForm]],ExpressionUUID->
+  "808d7861-2177-4dc6-9915-1940a49c1837"],
+ ". Its degree, leading coefficient and constant term are then checked. The \
+corresponding factor for the reflected boundary is ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"W", "(", 
+    RowBox[{"-", "\[Lambda]"}], ")"}], TraditionalForm]],ExpressionUUID->
+  "80c3ea5d-dc62-416f-a192-4e72f8bd59ab"],
+ ".\n\nNext, CountRoots verifies that neither polynomial has real roots in \
+the interval specified above. Finally, boundaryDerivative computes ",
+ Cell[BoxData[
+  FormBox[
+   FractionBox[
+    RowBox[{"d", "M"}], 
+    RowBox[{"d", "\[Lambda]"}]], TraditionalForm]],ExpressionUUID->
+  "58e127c0-10af-4525-b8f8-12e538768f91"],
+ " along each boundary, and Reduce checks whether an admissible point at ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"\[Lambda]", "=", 
+    FractionBox["11", "10"]}], TraditionalForm]],ExpressionUUID->
+  "1a9f21c9-99d1-49a7-a42c-143eea84f605"],
+ " can have a nonpositive derivative. The absence of such points, together \
+with the root-counting results and regularity of the boundary curves, \
+establishes that ",
+ Cell[BoxData[
+  FormBox["M", TraditionalForm]],ExpressionUUID->
+  "3fcd2a55-0a33-4672-bae3-ee676667a133"],
+ " increases along both boundaries throughout the admissible interval.\n"
+}], "Text",
+ CellChangeTimes->{{4.005237263176828*^9, 4.005237276257436*^9}, {
+   4.0052409090374613`*^9, 4.0052409143610992`*^9}, {4.0052533464803343`*^9, 
+   4.0052534712241383`*^9}, {4.005253506700102*^9, 4.0052535070949297`*^9}, 
+   4.0052535548920364`*^9, {4.005253599845076*^9, 4.005253798733944*^9}, {
+   4.0052540644687524`*^9, 4.00525406521266*^9}, {4.0052540957362533`*^9, 
+   4.0052541506797466`*^9}, {4.005254192857462*^9, 4.0052541991408606`*^9}},
+ TextJustification->1.,ExpressionUUID->"471f7246-af7d-4ce3-b027-d9ff74c0f486"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"ClearAll", "[", 
+    RowBox[{
+    "Nminus", ",", "resultantMinus", ",", "factors32", ",", "W32", ",", 
+     "boundaryDerivative"}], "]"}], ";"}], "\[IndentingNewLine]", "\n", 
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{"1.", " ", "Derive", " ", "the", " ", "degree"}], "-", 
+    RowBox[{"32", " ", "polynomial"}]}], "*)"}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"Nminus", "=", 
+    RowBox[{"Numerator", "[", 
+     RowBox[{"Together", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"D", "[", 
+         RowBox[{"M", ",", "\[Lambda]"}], "]"}], " ", 
+        RowBox[{"D", "[", 
+         RowBox[{"Sminus", ",", "\[Mu]"}], "]"}]}], "-", 
+       RowBox[{
+        RowBox[{"D", "[", 
+         RowBox[{"M", ",", "\[Mu]"}], "]"}], " ", 
+        RowBox[{"D", "[", 
+         RowBox[{"Sminus", ",", "\[Lambda]"}], "]"}]}]}], "]"}], "]"}]}], 
+   ";"}], "\[IndentingNewLine]"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"resultantMinus", "=", 
+    RowBox[{"Resultant", "[", 
+     RowBox[{"Sminus", ",", "Nminus", ",", "\[Mu]"}], "]"}]}], ";"}], 
+  "\[IndentingNewLine]"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"factors32", "=", 
+    RowBox[{"Cases", "[", 
+     RowBox[{
+      RowBox[{"Rest", "[", 
+       RowBox[{"FactorList", "[", "resultantMinus", "]"}], "]"}], ",", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"f_", ",", "_"}], "}"}], "/;", 
+        RowBox[{
+         RowBox[{"Exponent", "[", 
+          RowBox[{"f", ",", "\[Lambda]"}], "]"}], "==", "32"}]}], ":>", 
+       "f"}]}], "]"}]}], ";"}], "\[IndentingNewLine]"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"W32", "=", 
+    RowBox[{"Expand", "[", 
+     RowBox[{"First", "[", "factors32", "]"}], "]"}]}], ";"}], 
+  "\[IndentingNewLine]", "\n", 
+  RowBox[{"(*", 
+   RowBox[{"Verify", " ", "the", " ", "extracted", " ", "polynomial"}], 
+   "*)"}], "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"Length", "[", "factors32", "]"}], ",", 
+    RowBox[{"Exponent", "[", 
+     RowBox[{"W32", ",", "\[Lambda]"}], "]"}], ",", 
+    RowBox[{"Coefficient", "[", 
+     RowBox[{"W32", ",", "\[Lambda]", ",", "32"}], "]"}], ",", 
+    RowBox[{"W32", "/.", " ", 
+     RowBox[{"\[Lambda]", "->", "0"}]}]}], "}"}], "\[IndentingNewLine]", "\n", 
+  RowBox[{"(*", 
+   RowBox[{
+   "2.", " ", "Verify", " ", "the", " ", "absence", " ", "of", " ", "roots"}],
+    "*)"}], "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"CountRoots", "[", 
+     RowBox[{"W32", ",", 
+      RowBox[{"{", 
+       RowBox[{"\[Lambda]", ",", "1", ",", 
+        RowBox[{"567", "/", "500"}]}], "}"}]}], "]"}], ",", 
+    RowBox[{"CountRoots", "[", 
+     RowBox[{
+      RowBox[{"W32", "/.", " ", 
+       RowBox[{"\[Lambda]", "->", 
+        RowBox[{"-", "\[Lambda]"}]}]}], ",", 
+      RowBox[{"{", 
+       RowBox[{"\[Lambda]", ",", "1", ",", 
+        RowBox[{"567", "/", "500"}]}], "}"}]}], "]"}]}], "}"}], 
+  "\[IndentingNewLine]", "\n", 
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{
+    "3.", " ", "Check", " ", "boundary", " ", "derivatives", " ", "at", " ", 
+     "lambda"}], "=", 
+    RowBox[{"11", "/", "10"}]}], "*)"}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"boundaryDerivative", "[", "S_", "]"}], ":=", 
+    RowBox[{"Together", "[", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"D", "[", 
+          RowBox[{"M", ",", "\[Lambda]"}], "]"}], " ", 
+         RowBox[{"D", "[", 
+          RowBox[{"S", ",", "\[Mu]"}], "]"}]}], "-", 
+        RowBox[{
+         RowBox[{"D", "[", 
+          RowBox[{"M", ",", "\[Mu]"}], "]"}], " ", 
+         RowBox[{"D", "[", 
+          RowBox[{"S", ",", "\[Lambda]"}], "]"}]}]}], ")"}], "/", 
+      RowBox[{"D", "[", 
+       RowBox[{"S", ",", "\[Mu]"}], "]"}]}], "]"}]}], ";"}], 
+  "\[IndentingNewLine]"}], "\n", 
+ RowBox[{
+  RowBox[{"Table", "[", 
+   RowBox[{
+    RowBox[{"Reduce", "[", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"0", "<", "\[Mu]", "<", "1"}], "&&", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"S", "/.", " ", 
+          RowBox[{"\[Lambda]", "->", 
+           RowBox[{"11", "/", "10"}]}]}], ")"}], "==", "0"}], "&&", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"boundaryDerivative", "[", "S", "]"}], "/.", " ", 
+          RowBox[{"\[Lambda]", "->", 
+           RowBox[{"11", "/", "10"}]}]}], ")"}], "<=", "0"}]}], ",", "\[Mu]", 
+      ",", "Reals"}], "]"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"S", ",", 
+      RowBox[{"{", 
+       RowBox[{"Splus", ",", "Sminus"}], "}"}]}], "}"}]}], "]"}], 
+  "\n"}], "\n"}], "Input",
+ CellChangeTimes->{
+  4.0052271118463535`*^9, {4.0052271667718625`*^9, 4.0052272040700254`*^9}, {
+   4.005227493961835*^9, 4.005227513113031*^9}, {4.005227779852584*^9, 
+   4.0052277895346136`*^9}, {4.0052280889604464`*^9, 4.005228091639471*^9}, 
+   4.005228157386308*^9, {4.0052531216643133`*^9, 4.0052531383931866`*^9}, 
+   4.0052532512785125`*^9},
+ CellLabel->
+  "In[581]:=",ExpressionUUID->"f9b5deab-0561-4242-a0fa-163f3a437c1e"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"1", ",", "32", ",", "6", ",", "59049"}], "}"}]], "Output",
+ CellChangeTimes->{4.0052275220732775`*^9, 4.005227816190443*^9, 
+  4.005228163059593*^9, 4.0052533009449286`*^9},
+ CellLabel->
+  "Out[586]=",ExpressionUUID->"4d2b3f59-cfaf-414d-8c27-70e3f2d42464"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"0", ",", "0"}], "}"}]], "Output",
+ CellChangeTimes->{4.0052275220732775`*^9, 4.005227816190443*^9, 
+  4.005228163059593*^9, 4.0052533009655313`*^9},
+ CellLabel->
+  "Out[587]=",ExpressionUUID->"fdc3b48e-383e-42ea-bd86-eb7ea38fc67d"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"False", ",", "False"}], "}"}]], "Output",
+ CellChangeTimes->{4.0052275220732775`*^9, 4.005227816190443*^9, 
+  4.005228163059593*^9, 4.0052533010110836`*^9},
+ CellLabel->
+  "Out[589]=",ExpressionUUID->"ba04989c-fe08-4c7e-bb34-e7a330196b5f"]
+}, Open  ]],
+
+Cell["2.4  Interpretation of the results", "GuideHeading",ExpressionUUID->"b6b82aee-b5de-449d-b800-d948117ee5a0"],
+
+Cell[TextData[{
+ "The first output {1, 32, 6, 59049} confirms that the resultant contains a \
+unique degree-32 factor ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"W", "(", "\[Lambda]", ")"}], TraditionalForm]],ExpressionUUID->
+  "e5ed922c-253a-4920-816c-527f6472c502"],
+ ", with leading coefficient 6 and constant term 59049. The result {0, 0} \
+establishes that neither ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"W", "(", "\[Lambda]", ")"}], TraditionalForm]],ExpressionUUID->
+  "b351a0dd-126b-4476-b8d0-6759ff2a8a65"],
+ " nor ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"W", "(", 
+    RowBox[{"-", "\[Lambda]"}], ")"}], TraditionalForm]],ExpressionUUID->
+  "c9d7596c-fee0-43f1-84c0-2d60944c616b"],
+ " has roots in ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"[", "1", ",", 
+    FractionBox["567", "500"], "]"}], TraditionalForm]],ExpressionUUID->
+  "4cf8b83b-b037-4606-b266-7d45705bab3a"],
+ ", while {False, False} confirms that the boundary derivatives are strictly \
+positive at the chosen admissible test point. on either boundary."
+}], "Text",
+ CellChangeTimes->{{4.0052542413257594`*^9, 4.005254241812251*^9}, {
+  4.005254309013006*^9, 4.005254510865885*^9}},
+ TextJustification->1.,ExpressionUUID->"c6cb70a9-d8ef-4f85-b69c-ef9f9ad60d49"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["3  Pure azimuthal motion  |  Appendix C.2", "Section",ExpressionUUID->"fc793b8a-1d81-4132-aed9-e9c11397cc9f"],
+
+Cell["3.1  Null Killing geodesics", "GuideHeading",ExpressionUUID->"f581acf9-ea19-43e7-8738-9a9743025824"],
+
+Cell[TextData[{
+ "For pure azimuthal motion (",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubscriptBox["\[CapitalOmega]", "\[Psi]"], "=", "0"}], TraditionalForm]],
+  ExpressionUUID->"59fae82f-eece-40e9-a578-c131739a435f"],
+ "), the rescaled Killing norm is ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubscriptBox["F", "\[Phi]"], "=", "K", "-", "d", "-", "2", "G", 
+    SubscriptBox["\[CapitalOmega]", "\[Phi]"], "+", "H", 
+    SuperscriptBox[
+     SubscriptBox["\[CapitalOmega]", "\[Phi]"], "2"]}], TraditionalForm]],
+  ExpressionUUID->"8c5e49e1-f483-451e-b001-572af974a221"],
+ ". As shown in Sec. 5.3.1, the exclusion of off-axis null Killing geodesics \
+follows from ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{
+     SubscriptBox["\[PartialD]", "\[Lambda]"], 
+     SubscriptBox["F", "\[Phi]"]}], ">", "0"}], TraditionalForm]],
+  ExpressionUUID->"cccc318b-1162-485b-a7c6-3f865aad18fa"],
+ ", on ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubscriptBox["F", "\[Phi]"], "=", "0"}], TraditionalForm]],ExpressionUUID->
+  "dc4b8f56-aa38-42c2-9228-4484887c982e"],
+ ". Within the cavity, this inequality follows from ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubscriptBox["\[PartialD]", "\[Lambda]"], "K", ">", "0"}], 
+   TraditionalForm]],ExpressionUUID->"a6756826-90f0-40a4-9e36-bb3b47dc7266"],
+ ", ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"G", ">", "0"}], TraditionalForm]],ExpressionUUID->
+  "38c4f499-fb8a-4f5e-9332-ed09c25285b6"],
+ ", ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubscriptBox["\[PartialD]", "\[Lambda]"], "G", ">", "0"}], 
+   TraditionalForm]],ExpressionUUID->"d286d798-7579-4b3a-adb9-a0a5f456bd6c"],
+ " and ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubscriptBox["\[PartialD]", "\[Lambda]"], "(", 
+    FractionBox["H", "G"], ")", ">", "0"}], TraditionalForm]],ExpressionUUID->
+  "d4ad6bba-83ba-4f9d-bfc2-462724fabad5"],
+ ".\n\nThe first three inequalities are established analytically in Appendix \
+C, while the calculation below verifies the last one using exact polynomial \
+arithmetic.\n"
+}], "Text",
+ CellChangeTimes->{{4.0052545620701294`*^9, 4.005254591881854*^9}, {
+  4.0052546310563517`*^9, 4.005254718171092*^9}},
+ TextJustification->1.,ExpressionUUID->"b256a49b-62e6-433d-a6c2-4b920be49d4c"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"ClearAll", "[", 
+    RowBox[{"G", ",", "H"}], "]"}], ";"}], "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"G", "=", 
+    FractionBox[
+     RowBox[{"2", " ", 
+      RowBox[{"(", 
+       RowBox[{
+        SuperscriptBox["\[Lambda]", "2"], "-", "1"}], ")"}], 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"A", " ", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{"\[Lambda]", "+", "\[Mu]"}], ")"}], "^", "2"}]}], "-", 
+        RowBox[{"2", " ", "\[Lambda]", " ", "\[Mu]", " ", 
+         RowBox[{"(", 
+          RowBox[{"\[Lambda]", "+", "A", "-", "B"}], ")"}]}]}], ")"}]}], 
+     RowBox[{"\[Lambda]", " ", 
+      SuperscriptBox[
+       RowBox[{"(", 
+        RowBox[{
+         SuperscriptBox["\[Lambda]", "2"], "-", 
+         SuperscriptBox["\[Mu]", "2"]}], ")"}], "2"]}]]}], ";"}], 
+  "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"H", "=", 
+    RowBox[{
+     FractionBox[
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{
+         SuperscriptBox["\[Lambda]", "2"], "-", "1"}], ")"}], " "}], 
+      RowBox[{"\[Lambda]", " ", 
+       SuperscriptBox[
+        RowBox[{"(", 
+         RowBox[{
+          SuperscriptBox["\[Lambda]", "2"], "-", 
+          SuperscriptBox["\[Mu]", "2"]}], ")"}], "3"]}]], 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{
+        SuperscriptBox["d", "2"], " ", 
+        SuperscriptBox[
+         RowBox[{"(", 
+          RowBox[{
+           SuperscriptBox["\[Lambda]", "2"], "-", 
+           SuperscriptBox["\[Mu]", "2"]}], ")"}], "3"]}], "-", 
+       RowBox[{"4", " ", 
+        RowBox[{"(", 
+         RowBox[{
+          SuperscriptBox["\[Lambda]", "2"], "-", 
+          SuperscriptBox["\[Mu]", "2"]}], ")"}], " ", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"A", " ", 
+           RowBox[{"(", 
+            RowBox[{"1", "+", 
+             SuperscriptBox["\[Lambda]", "2"]}], ")"}], " ", "\[Mu]"}], "+", 
+          RowBox[{"B", " ", "\[Lambda]", " ", 
+           RowBox[{"(", 
+            RowBox[{"1", "+", 
+             SuperscriptBox["\[Mu]", "2"]}], ")"}]}]}], ")"}]}], "+", 
+       RowBox[{"4", " ", 
+        SuperscriptBox["\[Lambda]", "2"], " ", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"-", "2"}], " ", 
+           SuperscriptBox["\[Mu]", "2"]}], "+", 
+          RowBox[{
+           SuperscriptBox["\[Lambda]", "2"], " ", 
+           RowBox[{"(", 
+            RowBox[{"1", "+", 
+             SuperscriptBox["\[Mu]", "2"]}], ")"}]}]}], ")"}]}], "+", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"1", "-", 
+          SuperscriptBox["\[Mu]", "2"]}], ")"}], " ", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{
+          "4", " ", "A", " ", "B", " ", "\[Lambda]", " ", "\[Mu]", " ", 
+           RowBox[{"(", 
+            RowBox[{
+             SuperscriptBox["\[Lambda]", "2"], "+", 
+             SuperscriptBox["\[Mu]", "2"]}], ")"}]}], "+", 
+          RowBox[{
+           SuperscriptBox["A", "2"], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"-", 
+              SuperscriptBox["\[Lambda]", "2"]}], "+", 
+             SuperscriptBox["\[Lambda]", "4"], "+", 
+             SuperscriptBox["\[Mu]", "2"], "+", 
+             RowBox[{"3", " ", 
+              SuperscriptBox["\[Lambda]", "2"], " ", 
+              SuperscriptBox["\[Mu]", "2"]}]}], ")"}]}], "+", 
+          RowBox[{
+           SuperscriptBox["B", "2"], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             SuperscriptBox["\[Lambda]", "2"], "-", 
+             SuperscriptBox["\[Mu]", "2"], "+", 
+             RowBox[{"3", " ", 
+              SuperscriptBox["\[Lambda]", "2"], " ", 
+              SuperscriptBox["\[Mu]", "2"]}], "+", 
+             SuperscriptBox["\[Mu]", "4"]}], ")"}]}]}], ")"}]}], "+", 
+       RowBox[{"2", " ", "d", " ", 
+        RowBox[{"(", 
+         RowBox[{
+          SuperscriptBox["\[Lambda]", "2"], "-", 
+          SuperscriptBox["\[Mu]", "2"]}], ")"}], " ", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"2", " ", "\[Lambda]", " ", 
+           RowBox[{"(", 
+            RowBox[{
+             SuperscriptBox["\[Lambda]", "2"], "-", 
+             SuperscriptBox["\[Mu]", "2"]}], ")"}]}], "-", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{"1", "-", 
+             SuperscriptBox["\[Mu]", "2"]}], ")"}], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"2", " ", "A", " ", "\[Lambda]", " ", "\[Mu]"}], "+", 
+             RowBox[{"B", " ", 
+              RowBox[{"(", 
+               RowBox[{
+                SuperscriptBox["\[Lambda]", "2"], "+", 
+                SuperscriptBox["\[Mu]", "2"]}], ")"}]}]}], ")"}]}]}], 
+         ")"}]}]}], ")"}]}]}], ";"}], "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"derHG", "=", 
+   RowBox[{"Factor", "[", 
+    RowBox[{"Together", "[", 
+     RowBox[{"D", "[", 
+      RowBox[{
+       RowBox[{"H", "/", "G"}], ",", "\[Lambda]"}], "]"}], "]"}], "]"}]}], 
+  ";"}]}], "Input",
+ CellChangeTimes->{{4.005227974733246*^9, 4.0052280742669983`*^9}, {
+   4.005228180566404*^9, 4.0052282284805126`*^9}, 4.005228854812162*^9},
+ CellLabel->
+  "In[556]:=",ExpressionUUID->"b7d4449c-bd4b-4f9e-a9a7-9ca45c36581e"],
+
+Cell["3.2  Rational derivative and its numerator", "GuideHeading",ExpressionUUID->"a40ad383-2877-4b77-9448-25fd80e3423c"],
+
+Cell[TextData[{
+ "Using the explicit prolate-coordinate expressions for ",
+ Cell[BoxData[
+  FormBox["G", TraditionalForm]],ExpressionUUID->
+  "9e92ad4c-e9f0-4321-ae70-af682f5de1fe"],
+ " and ",
+ Cell[BoxData[
+  FormBox["H", TraditionalForm]],ExpressionUUID->
+  "f0b521cc-3533-4199-9a1b-fbb7bf010044"],
+ " defined above, Mathematica computes the exact rational derivative ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubscriptBox["\[PartialD]", "\[Lambda]"], 
+    RowBox[{"(", 
+     FractionBox["H", "G"], ")"}]}], TraditionalForm]],ExpressionUUID->
+  "2f5abe7e-8f46-47bb-b425-4b687222e214"],
+ ", holding ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"\[Mu]", ",", " ", "A", ",", " ", "B"}], TraditionalForm]],
+  ExpressionUUID->"0720436a-229d-492e-aec3-6f25ac30ae69"],
+ ", and ",
+ Cell[BoxData[
+  FormBox["d", TraditionalForm]],ExpressionUUID->
+  "9d96b07c-c420-4311-9b88-a035f0a53962"],
+ " fixed. As shown in Appendix C.2, this derivative can be expressed as a \
+polynomial ",
+ Cell[BoxData[
+  FormBox["P", TraditionalForm]],ExpressionUUID->
+  "1c02c9ae-f805-40d5-aaf7-e3f65070f23f"],
+ " divided by ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"(", 
+    SuperscriptBox["\[Lambda]", "2"], "-", 
+    SuperscriptBox["\[Mu]", "2"], 
+    SuperscriptBox[")", "2"], "[", "A", "(", "\[Lambda]", "+", "\[Mu]", 
+    SuperscriptBox[")", "2"], "-", "2", "\[Lambda]", "\[Mu]", "(", 
+    "\[Lambda]", "+", "A", "-", "B", ")", 
+    SuperscriptBox["]", "2"]}], TraditionalForm]],ExpressionUUID->
+  "1a914c87-93af-441a-90e3-2e1ea5341531"],
+ ".\n\nSince the denominator is strictly positive throughout the off-axis \
+cavity, establishing ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{
+     SubscriptBox["\[PartialD]", "\[Lambda]"], 
+     RowBox[{"(", 
+      FractionBox["H", "G"], ")"}]}], ">", "0"}], TraditionalForm]],
+  ExpressionUUID->"e0f96742-ced6-4d95-8067-9360e6845d5b"],
+ " reduces to proving ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"P", ">", "0"}], TraditionalForm]],ExpressionUUID->
+  "fd88fb63-76bb-4101-acf0-d505848e1846"],
+ "."
+}], "Text",
+ CellChangeTimes->{{4.005246764445654*^9, 4.005246769205595*^9}, {
+  4.005254766791348*^9, 4.0052547780994754`*^9}, {4.005254840462099*^9, 
+  4.0052549250104322`*^9}},
+ TextJustification->1.,ExpressionUUID->"51236866-5489-48aa-a2dd-a5b932fba727"],
+
+Cell["3.3  Bernstein positivity proof", "GuideHeading",
+ CellChangeTimes->{{4.0052549766830564`*^9, 
+  4.0052549779823017`*^9}},ExpressionUUID->"f0dd9ea8-09e3-489b-a3e7-\
+981be0d4ac51"],
+
+Cell[TextData[{
+ "By reflection, we may assume ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"A", ">", "0"}], TraditionalForm]],ExpressionUUID->
+  "a05d7a34-0ef2-4f14-ae28-b3a70e775239"],
+ ", for which the cavity lies in ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"\[Mu]", "<", "0"}], TraditionalForm]],ExpressionUUID->
+  "b6a22349-2b1f-4ea6-9e71-291dd260977a"],
+ ". We prove positivity on the enlarged domain ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"\[Lambda]", ">", "1"}], TraditionalForm]],ExpressionUUID->
+  "2ae5fd07-f258-4467-849d-874c6ea58180"],
+ ", ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"d", ">", "1"}], TraditionalForm]],ExpressionUUID->
+  "c8f6b555-2169-4055-b0dc-c419345bf848"],
+ ", ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"-", "1", "<", "\[Mu]", "<", "0"}], TraditionalForm]],
+  ExpressionUUID->"f7292c44-d169-4779-9680-d6913045ecc5"],
+ ", ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"0", "<", "A", "<", "1"}], TraditionalForm]],ExpressionUUID->
+  "49414b1b-64a0-4e20-9edb-20bcb95469b0"],
+ " and ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"0", "<", "A", "-", "B", "<", "1"}], TraditionalForm]],
+  ExpressionUUID->"f2278c6e-5909-4bcc-ab01-0e3d45fecf41"],
+ ". We introduce ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"a", "=", "\[Lambda]", "-", "1", ">", "0"}], TraditionalForm]],
+  ExpressionUUID->"66450121-ee13-4790-8275-e956d2d27233"],
+ ", ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"b", "=", "d", "-", "1", ">", "0"}], TraditionalForm]],
+  ExpressionUUID->"98d3eb10-5a23-4d8c-aeb9-b50a735eb8c1"],
+ ", ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"c", "=", 
+    RowBox[{
+     RowBox[{"A", "-", "B"}], "\[Element]", 
+     RowBox[{"(", 
+      RowBox[{"0", ",", "1"}], ")"}]}]}], TraditionalForm]],ExpressionUUID->
+  "39081d37-29b0-451b-949b-4af3ed34a536"],
+ ". \n\nThe code first extracts the polynomial ",
+ Cell[BoxData[
+  FormBox["P", TraditionalForm]],ExpressionUUID->
+  "6cd57e9a-3fe4-4506-862a-e453d8beda61"],
+ " exactly and expresses it in the ordinary monomial basis of ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"a", ",", " ", "b", ",", " ", "\[Mu]", ",", " ", "A"}], 
+   TraditionalForm]],ExpressionUUID->"2ba1d6b4-607b-4f54-a50c-ce35fd87519c"],
+ " and ",
+ Cell[BoxData[
+  FormBox["c", TraditionalForm]],ExpressionUUID->
+  "f1d7160d-7c9a-41c9-93a2-3602504da2be"],
+ ". ds it in powers of ",
+ Cell[BoxData[
+  FormBox["a", TraditionalForm]],ExpressionUUID->
+  "38858e7d-c71f-4195-8dbe-8ecc4e855aab"],
+ " and ",
+ Cell[BoxData[
+  FormBox["b", TraditionalForm]],ExpressionUUID->
+  "f72a5ef0-a56a-4bf5-982c-e91274f8aae3"],
+ ". The coefficients are then converted into a Bernstein basis of degrees (9, \
+3, 3), evaluated at ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"-", "\[Mu]"}], TraditionalForm]],ExpressionUUID->
+  "bf716152-2774-4620-a5de-a688bbbbb8fd"],
+ ", ",
+ Cell[BoxData[
+  FormBox["A", TraditionalForm]],ExpressionUUID->
+  "7a9b0144-92f8-4932-9113-3f508092d922"],
+ " and ",
+ Cell[BoxData[
+  FormBox["c", TraditionalForm]],ExpressionUUID->
+  "ec3e1639-34e5-40d9-8ea4-ee065a114047"],
+ ", respectively.\n\nThe conversion uses exact binomial identities, including \
+the factor ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"(", "-", "1", 
+    SuperscriptBox[")", 
+     SubscriptBox["i", "3"]]}], TraditionalForm]],ExpressionUUID->
+  "276197e5-eaba-4b8b-b046-66f9df6ba5ff"],
+ " arising from powers of \[Mu]. Since the Bernstein basis functions are \
+positive in the interior of the bounded-variable domain, positivity of the \
+expansion coefficients establishes ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"P", ">", "0"}], TraditionalForm]],ExpressionUUID->
+  "fa49433c-04d3-4c75-b190-2921d8bf0390"],
+ " throughout the enlarged domain."
+}], "Text",
+ CellChangeTimes->{{4.0052549336486917`*^9, 4.005254933995287*^9}, {
+  4.0052550103836613`*^9, 4.0052551007199273`*^9}, {4.005255184836319*^9, 
+  4.0052553131755357`*^9}, {4.005255402030717*^9, 4.0052554390074205`*^9}, {
+  4.0052554748380513`*^9, 4.0052555652401485`*^9}},
+ TextJustification->1.,ExpressionUUID->"82414398-7a14-4c26-8e81-daa3f4976795"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"ClearAll", "[", 
+    RowBox[{
+    "Pphi", ",", "Pshift", ",", "bernsteinCoeffs", ",", "nonzeroCoeffs", ",", 
+     "ordinary", ",", "a", ",", "b", ",", "c"}], "]"}], ";"}], 
+  "\[IndentingNewLine]", 
+  RowBox[{"(*", 
+   RowBox[{"Original", " ", "polynomial"}], "*)"}], 
+  "\[IndentingNewLine]"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"Pphi", "=", 
+    RowBox[{"Expand", "[", 
+     RowBox[{"Cancel", "[", 
+      RowBox[{
+       SuperscriptBox[
+        RowBox[{"(", 
+         RowBox[{
+          SuperscriptBox["\[Lambda]", "2"], "-", 
+          SuperscriptBox["\[Mu]", "2"]}], ")"}], "2"], 
+       SuperscriptBox[
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"A", " ", 
+           SuperscriptBox[
+            RowBox[{"(", 
+             RowBox[{"\[Lambda]", "+", "\[Mu]"}], ")"}], "2"]}], "-", 
+          RowBox[{"2", " ", "\[Lambda]", " ", "\[Mu]", " ", 
+           RowBox[{"(", 
+            RowBox[{"\[Lambda]", "+", "A", "-", "B"}], ")"}]}]}], ")"}], "2"],
+        "derHG"}], "]"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+  "\[IndentingNewLine]", 
+  RowBox[{"(*", 
+   RowBox[{
+   "Express", " ", "P", " ", "in", " ", "the", " ", "bounded", " ", 
+    "variables", " ", "and", " ", "shifted", " ", "coordinates"}], "*)"}], 
+  "\[IndentingNewLine]"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"Pshift", "=", 
+    RowBox[{"Expand", "[", 
+     RowBox[{"Pphi", "/.", " ", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"\[Lambda]", "->", 
+         RowBox[{"1", "+", "a"}]}], ",", 
+        RowBox[{"d", "->", 
+         RowBox[{"1", "+", "b"}]}], ",", 
+        RowBox[{"B", "->", 
+         RowBox[{"A", "-", "c"}]}]}], "}"}]}], "]"}]}], ";"}], "\n", 
+  "\[IndentingNewLine]", "\[IndentingNewLine]", 
+  RowBox[{"(*", 
+   RowBox[{
+   "Coefficients", " ", "in", " ", "the", " ", "ordinary", " ", "monomial", 
+    " ", "basis"}], "*)"}], "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"ordinary", "=", 
+    RowBox[{"SparseArray", "[", 
+     RowBox[{
+      RowBox[{
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"#", "[", 
+            RowBox[{"[", "1", "]"}], "]"}], "+", "1"}], "->", 
+          RowBox[{"#", "[", 
+           RowBox[{"[", "2", "]"}], "]"}]}], ")"}], "&"}], "/@", 
+       RowBox[{"CoefficientRules", "[", 
+        RowBox[{"Pshift", ",", 
+         RowBox[{"{", 
+          RowBox[{"a", ",", "b", ",", "\[Mu]", ",", "A", ",", "c"}], "}"}]}], 
+        "]"}]}], ",", 
+      RowBox[{"{", 
+       RowBox[{"10", ",", "3", ",", "10", ",", "4", ",", "4"}], "}"}]}], 
+     "]"}]}], ";"}], "\[IndentingNewLine]", "\n", 
+  RowBox[{"(*", 
+   RowBox[{
+   "4.", " ", "Convert", " ", "directly", " ", "into", " ", "the", " ", 
+    "Bernstein", " ", "basis"}], "*)"}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"bernsteinCoeffs", "=", 
+    RowBox[{"Table", "[", 
+     RowBox[{
+      RowBox[{"Sum", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"ordinary", "[", 
+          RowBox[{"[", 
+           RowBox[{
+            RowBox[{"i1", "+", "1"}], ",", 
+            RowBox[{"i2", "+", "1"}], ",", 
+            RowBox[{"i3", "+", "1"}], ",", 
+            RowBox[{"i4", "+", "1"}], ",", 
+            RowBox[{"i5", "+", "1"}]}], "]"}], "]"}], "*", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{"-", "1"}], ")"}], "^", "i3"}], "*", 
+         RowBox[{
+          RowBox[{"Binomial", "[", 
+           RowBox[{"k", ",", "i3"}], "]"}], "/", 
+          RowBox[{"Binomial", "[", 
+           RowBox[{"9", ",", "i3"}], "]"}]}], "*", 
+         RowBox[{
+          RowBox[{"Binomial", "[", 
+           RowBox[{"l", ",", "i4"}], "]"}], "/", 
+          RowBox[{"Binomial", "[", 
+           RowBox[{"3", ",", "i4"}], "]"}]}], "*", 
+         RowBox[{
+          RowBox[{"Binomial", "[", 
+           RowBox[{"n", ",", "i5"}], "]"}], "/", 
+          RowBox[{"Binomial", "[", 
+           RowBox[{"3", ",", "i5"}], "]"}]}]}], ",", 
+        RowBox[{"{", 
+         RowBox[{"i3", ",", "0", ",", "k"}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"i4", ",", "0", ",", "l"}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"i5", ",", "0", ",", "n"}], "}"}]}], "]"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"i1", ",", "0", ",", "9"}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"i2", ",", "0", ",", "2"}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"k", ",", "0", ",", "9"}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"l", ",", "0", ",", "3"}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"n", ",", "0", ",", "3"}], "}"}]}], "]"}]}], ";"}], 
+  "\[IndentingNewLine]", "\[IndentingNewLine]", 
+  RowBox[{"(*", 
+   RowBox[{"5.", " ", "Verify", " ", "the", " ", "coefficients"}], "*)"}], 
+  "\[IndentingNewLine]"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"nonzeroCoeffs", "=", 
+    RowBox[{"Select", "[", 
+     RowBox[{
+      RowBox[{"Flatten", "[", "bernsteinCoeffs", "]"}], ",", 
+      RowBox[{
+       RowBox[{"#", "!=", "0"}], "&"}]}], "]"}]}], ";"}], 
+  "\[IndentingNewLine]"}], "\n", 
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"Length", "[", "nonzeroCoeffs", "]"}], ",", 
+   RowBox[{"Max", "[", "nonzeroCoeffs", "]"}], ",", 
+   RowBox[{"Min", "[", "nonzeroCoeffs", "]"}], ",", 
+   RowBox[{"AllTrue", "[", 
+    RowBox[{"nonzeroCoeffs", ",", "Positive"}], "]"}]}], "}"}]}], "Input",
+ CellChangeTimes->{{4.0052290101100893`*^9, 4.005229049734373*^9}, {
+   4.005229110930126*^9, 4.0052291312251434`*^9}, {4.0052292387999125`*^9, 
+   4.005229486491187*^9}, 4.005229524537611*^9, {4.005255397355921*^9, 
+   4.005255399177518*^9}},ExpressionUUID->"d62afb76-f7b7-405a-8ef6-\
+1dd1f477a202"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"4499", ",", "928", ",", 
+   FractionBox["2", "9"], ",", "True"}], "}"}]], "Output",
+ CellChangeTimes->{
+  4.005228482755012*^9, 4.0052286555570297`*^9, {4.005229473471307*^9, 
+   4.0052294898311577`*^9}, 4.0052295277424994`*^9},
+ CellLabel->
+  "Out[580]=",ExpressionUUID->"4cb63a50-9729-45e3-8643-d9bee9ffa7e4"]
+}, Open  ]],
+
+Cell["3.4  Interpretation of the results", "GuideHeading",ExpressionUUID->"2b58b741-c9e9-4eb9-ba94-8612af514172"],
+
+Cell[TextData[{
+ "The output {4499, 928, ",
+ Cell[BoxData[
+  FormBox[
+   FractionBox["2", "9"], TraditionalForm]],ExpressionUUID->
+  "898ee480-f732-43a8-a412-6a4e6bb2ec8d"],
+ ", True} confirms that the Bernstein expansion contains 4499 nonzero exact \
+coefficients, ranging from ",
+ Cell[BoxData[
+  FormBox[
+   FractionBox["2", "9"], TraditionalForm]],ExpressionUUID->
+  "83fd8e8b-e399-45bb-bbe2-032166615f82"],
+ " to 928, all strictly positive. Vanishing coefficients do not affect the \
+result, since the basis functions are positive throughout the interior of the \
+domain. Consequently, ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"P", ">", "0"}], TraditionalForm]],ExpressionUUID->
+  "166bc047-e613-4457-9f1f-b7cdeea5d692"],
+ " and ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubscriptBox["\[PartialD]", "\[Lambda]"], "(", 
+    FractionBox["H", "G"], ")", ">", "0"}], TraditionalForm]],ExpressionUUID->
+  "258d1b02-17e6-4995-9204-4be64aa08c8c"],
+ ", establishing the inequality required in Appendix C.2."
+}], "Text",
+ CellChangeTimes->{{4.005246823044751*^9, 4.0052468410262146`*^9}, {
+  4.0052556001718907`*^9, 4.0052557029556212`*^9}},
+ TextJustification->1.,ExpressionUUID->"741f282e-9958-4ae1-8d91-65c2eecc550d"]
+}, Open  ]]
+}, Open  ]]
+},
+Saveable->True,
+WindowSize->{1152, 579.6},
+WindowMargins->{{
+  Automatic, -5.399999999999864}, {-5.399999999999977, Automatic}},
+WindowTitle->"Supplementary Material - Myers-Perry Binaries",
+FrontEndVersion->"13.3 para Microsoft Windows (64-bit) (July 24, 2023)",
+StyleDefinitions->Notebook[{
+   Cell[
+    StyleData[StyleDefinitions -> "Default.nb"]], 
+   Cell[
+    StyleData["Notebook"], PageWidth -> WindowWidth, Background -> 
+    GrayLevel[1]], 
+   Cell[
+    StyleData["Title"], CellFrame -> {{0, 0}, {1, 0}}, 
+    CellMargins -> {{52, 48}, {8, 34}}, CellFrameMargins -> {{0, 0}, {12, 0}},
+     CellFrameColor -> RGBColor[0.24, 0.39, 0.48], FontFamily -> "Times", 
+    FontSize -> 36, FontWeight -> "Bold", FontColor -> 
+    RGBColor[0.1, 0.19, 0.29]], 
+   Cell[
+    StyleData["Subtitle"], CellMargins -> {{52, 48}, {10, 8}}, 
+    LineSpacing -> {1.15, 2}, FontFamily -> "Times", FontSize -> 22, 
+    FontColor -> RGBColor[0.15, 0.24, 0.34]], 
+   Cell[
+    StyleData["Text"], CellMargins -> {{52, 48}, {9, 7}}, TextAlignment -> 
+    Left, LineSpacing -> {1.16, 3}, FontFamily -> "Times", FontSize -> 15, 
+    FontColor -> RGBColor[0.16, 0.19, 0.23]], 
+   Cell[
+    StyleData["Section"], CellFrame -> {{0, 0}, {1, 0}}, 
+    CellMargins -> {{52, 48}, {12, 34}}, CellFrameMargins -> {{0, 0}, {8, 0}},
+     CellFrameColor -> RGBColor[0.68, 0.75, 0.78], FontFamily -> "Times", 
+    FontSize -> 24, FontWeight -> "Bold", FontColor -> 
+    RGBColor[0.1, 0.23, 0.34]], 
+   Cell[
+    StyleData["GuideHeading", StyleDefinitions -> StyleData["Text"]], 
+    CellMargins -> {{52, 48}, {4, 20}}, Evaluatable -> False, 
+    CellGroupingRules -> "NormalGrouping", FontFamily -> "Times", FontSize -> 
+    17, FontWeight -> "Bold", FontColor -> RGBColor[0.18, 0.37, 0.43]], 
+   Cell[
+    StyleData["Input"], CellFrame -> {{2, 0}, {0, 0}}, 
+    CellMargins -> {{68, 48}, {8, 12}}, CellFrameMargins -> 12, 
+    CellFrameColor -> RGBColor[0.44, 0.57, 0.64], FontFamily -> 
+    "Source Code Pro", FontSize -> 12, Background -> 
+    RGBColor[0.95, 0.96, 0.97]], 
+   Cell[
+    StyleData["Output"], CellFrame -> {{2, 0}, {0, 0}}, 
+    CellMargins -> {{68, 48}, {8, 4}}, CellFrameMargins -> 8, CellFrameColor -> 
+    RGBColor[0.46, 0.62, 0.51], FontSize -> 13, Background -> 
+    RGBColor[0.97, 0.98, 0.97]], 
+   Cell[
+    StyleData["AuthorLine", StyleDefinitions -> StyleData["Text"]], 
+    CellMargins -> {{52, 48}, {18, 6}}, FontSize -> 14, FontSlant -> "Italic",
+     FontColor -> RGBColor[0.35, 0.39, 0.43]]}, Visible -> False, 
+  FrontEndVersion -> "13.3 para Microsoft Windows (64-bit) (July 24, 2023)", 
+  StyleDefinitions -> "Default.nb"],
+ExpressionUUID->"edc19c84-b755-4428-9b4d-bca5614b8a8d"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[639, 23, 94, 0, 96, "Title",ExpressionUUID->"aebaa972-361b-4152-b4e3-b4f45a47c0f5"],
+Cell[736, 25, 300, 7, 43, "Subtitle",ExpressionUUID->"535d33ae-cdb5-4194-8e6f-2cdaa3a5fc99"],
+Cell[1039, 34, 151, 2, 41, "AuthorLine",ExpressionUUID->"0961943e-a322-46fd-9c87-5e8ec2114e23"],
+Cell[1193, 38, 876, 14, 129, "Text",ExpressionUUID->"a503a6d6-6a64-4541-ae70-99648362025f"],
+Cell[CellGroupData[{
+Cell[2094, 56, 173, 3, 83, "Section",ExpressionUUID->"8a3dbeba-1108-46af-b153-734c8709d808"],
+Cell[2270, 61, 3135, 90, 167, "Text",ExpressionUUID->"5091b58d-3691-4ac4-9d24-2c5320e4660c"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[5442, 156, 119, 0, 83, "Section",ExpressionUUID->"61881c81-204c-45ec-b19e-5ed1f8f4af0e"],
+Cell[5564, 158, 117, 0, 44, "GuideHeading",ExpressionUUID->"6b5e9cbe-78d5-40e3-ae3d-3304b2c057aa"],
+Cell[5684, 160, 2136, 57, 162, "Text",ExpressionUUID->"a77f1fda-73ee-45d9-91b7-ee1d29b892eb"],
+Cell[7823, 219, 3767, 113, 217, "Input",ExpressionUUID->"ee2ac1cc-3817-4a29-bacc-eff06bb10078"],
+Cell[11593, 334, 234, 6, 44, "GuideHeading",ExpressionUUID->"294f5246-78e7-41af-9617-d708d7c2a94e"],
+Cell[11830, 342, 3016, 82, 162, "Text",ExpressionUUID->"e93f19da-64fe-467a-96a5-480608d570c1"],
+Cell[14849, 426, 116, 0, 44, "GuideHeading",ExpressionUUID->"dd984826-5a9b-4ed9-a2a4-06c1a842c2a2"],
+Cell[14968, 428, 3256, 80, 222, "Text",ExpressionUUID->"471f7246-af7d-4ce3-b027-d9ff74c0f486"],
+Cell[CellGroupData[{
+Cell[18249, 512, 5161, 149, 652, "Input",ExpressionUUID->"f9b5deab-0561-4242-a0fa-163f3a437c1e"],
+Cell[23413, 663, 296, 6, 43, "Output",ExpressionUUID->"4d2b3f59-cfaf-414d-8c27-70e3f2d42464"],
+Cell[23712, 671, 271, 6, 43, "Output",ExpressionUUID->"fdc3b48e-383e-42ea-bd86-eb7ea38fc67d"],
+Cell[23986, 679, 279, 6, 43, "Output",ExpressionUUID->"ba04989c-fe08-4c7e-bb34-e7a330196b5f"]
+}, Open  ]],
+Cell[24280, 688, 113, 0, 44, "GuideHeading",ExpressionUUID->"b6b82aee-b5de-449d-b800-d948117ee5a0"],
+Cell[24396, 690, 1231, 30, 87, "Text",ExpressionUUID->"c6cb70a9-d8ef-4f85-b69c-ef9f9ad60d49"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[25664, 725, 115, 0, 83, "Section",ExpressionUUID->"fc793b8a-1d81-4132-aed9-e9c11397cc9f"],
+Cell[25782, 727, 106, 0, 44, "GuideHeading",ExpressionUUID->"f581acf9-ea19-43e7-8738-9a9743025824"],
+Cell[25891, 729, 2234, 61, 136, "Text",ExpressionUUID->"b256a49b-62e6-433d-a6c2-4b920be49d4c"],
+Cell[28128, 792, 5224, 149, 263, "Input",ExpressionUUID->"b7d4449c-bd4b-4f9e-a9a7-9ca45c36581e"],
+Cell[33355, 943, 121, 0, 44, "GuideHeading",ExpressionUUID->"a40ad383-2877-4b77-9448-25fd80e3423c"],
+Cell[33479, 945, 2278, 62, 115, "Text",ExpressionUUID->"51236866-5489-48aa-a2dd-a5b932fba727"],
+Cell[35760, 1009, 185, 3, 44, "GuideHeading",ExpressionUUID->"f0dd9ea8-09e3-489b-a3e7-981be0d4ac51"],
+Cell[35948, 1014, 3978, 111, 201, "Text",ExpressionUUID->"82414398-7a14-4c26-8e81-daa3f4976795"],
+Cell[CellGroupData[{
+Cell[39951, 1129, 5678, 158, 602, "Input",ExpressionUUID->"d62afb76-f7b7-405a-8ef6-1dd1f477a202"],
+Cell[45632, 1289, 351, 8, 59, "Output",ExpressionUUID->"4cb63a50-9729-45e3-8643-d9bee9ffa7e4"]
+}, Open  ]],
+Cell[45998, 1300, 113, 0, 44, "GuideHeading",ExpressionUUID->"2b58b741-c9e9-4eb9-ba94-8612af514172"],
+Cell[46114, 1302, 1218, 30, 92, "Text",ExpressionUUID->"741f282e-9958-4ae1-8d91-65c2eecc550d"]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+
