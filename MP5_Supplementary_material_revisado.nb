@@ -24,8 +24,7 @@ Cell[CellGroupData[{
 Cell["Supplementary Material", "Title",ExpressionUUID->"aebaa972-361b-4152-b4e3-b4f45a47c0f5"],
 
 Cell["\<\
-From Ergoregion Mergers to Illuminating Cavities in Five-Dimensional \
-Myers-Perry Binaries\
+Ergoregion Mergers in a New Light: Five-Dimensional Myers-Perry Binaries \
 \>", "Subtitle",
  CellChangeTimes->{{4.0052257990829463`*^9, 4.005225804971778*^9}, {
   4.0052376813978662`*^9, 
