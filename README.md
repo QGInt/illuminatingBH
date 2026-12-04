@@ -3,8 +3,11 @@
 Supplementary material for the paper
 
 > **From Ergoregion Mergers to Illuminating Cavities in Five-Dimensional Myers–Perry Binaries**
-> Enrique Mier-Alonso, María J. Rodríguez, Samuel Rosende Herrero
-> IFT–UAM/CSIC · Universidad Autónoma de Madrid ·
+> 
+> Authors:  Enrique Mier-Alonso, María J. Rodríguez, Samuel Rosende Herrero
+>
+> IFT–UAM/CSIC · Universidad Autónoma de Madrid
+> 
 > Quantum Gravity and Interactions Initiative, Utah State University
 
 ## Contents
