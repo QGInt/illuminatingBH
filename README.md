@@ -2,7 +2,7 @@
 
 Supplementary material for the paper
 
-> **From Ergoregion Mergers to Illuminating Cavities in Five-Dimensional Myers–Perry Binaries**
+> **Ergoregion Mergers in a New Light: Five-Dimensional Myers–Perry Binaries**
 > 
 > Authors:  Enrique Mier-Alonso, María J. Rodríguez, Samuel Rosende Herrero
 >
