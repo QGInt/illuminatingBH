@@ -1,4 +1,4 @@
-# iluminatingBH
+# illuminatingBH
 
 Supplementary material for the paper
 
