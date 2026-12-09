@@ -22,8 +22,9 @@ Supplementary material for the paper
 
 All calculations use exact arithmetic. To reproduce them, evaluate the input cells in order in a fresh Mathematica kernel.
 
-1. **Off-axis merger-angle bound (Appendix A).** Maximizing $\Theta_{\rm off}$ amounts to maximizing a rational function $M(\lambda,\mu)$ over the admissible domain. The notebook takes the resultant of the boundary derivative with the regularity boundary $S_-=0$ and extracts a unique degree-32 factor $W(\lambda)$. `CountRoots` then shows that neither $W(\lambda)$ nor $W(-\lambda)$ has a root in $[1, 567/500]$, and `Reduce` confirms that $dM/d\lambda>0$ along both boundaries. So $M$ increases along both boundaries, which leads to the sharp bound $\Theta_{\rm sup} \approx 67.591^\circ$.
+1. **Off-axis merger-angle bound (Appendix A).** Maximizing $\Theta_{\rm off}$ amounts to maximizing a rational function $M(\lambda,\mu)$ over the admissible domain. The notebook takes the resultant of the numerator of the boundary derivative with the regularity boundary $S_-=0$ and extracts a unique 32-degree factor $W(\lambda)$. `CountRoots` then shows that neither $W(\lambda)$ nor $W(-\lambda)$ has a root in $[1, 567/500]$, and `Reduce` confirms that $dM/d\lambda>0$ on both boundaries at $\lambda=11/10$. Consequently, $M$ increases along both boundaries, which leads to the sharp bound $\Theta_{\rm sup} \approx 67.591^\circ$.
    Expected outputs: `{1, 32, 6, 59049}`, `{0, 0}`, `{False, False}`.
+   
 2. **Exclusion of pure azimuthal null Killing geodesics (Appendix C.2).** The proof requires the inequality $\partial_\lambda(H/G)>0$ throughout the off-axis cavity. This reduces to the positivity of a polynomial $P$. On an enlarged domain, $P$ is expanded in a product basis consisting of Bernstein polynomials of degrees $(9,3,3)$ and ordinary powers of $\lambda-1$ and $d-1$. All 4499 nonzero coefficients are shown to be strictly positive.
    Expected output: `{4499, 928, 2/9, True}`.
 
@@ -41,7 +42,7 @@ Main results:
   - $\delta^2\le1$: the ergoregions merge directly on the symmetry axis at $d_{\rm ax}=1+\alpha\beta$, with $\alpha=\sqrt{1-2j_1}$ and $\beta=\sqrt{1+2j_2}$.
   - $\delta^2>1$: the ergoregions first merge along a unique off-axis critical circle at $d_{\rm off}>d_{\rm ax}$. A bounded non-ergoregion cavity exists for $d_{\rm ax}<d<d_{\rm off}$ and closes at $d_{\rm ax}$.
 
-- **Merger angles.** For $\delta^2<1$, the axial merger angle is $\Theta_{\rm ax}=2\arctan\sqrt{(1-\delta^2)/2}$, attaining its maximum of approximately $70.53^\circ$ at $j_1=-j_2$. The off-axis merger angle satisfies the sharp bound $\Theta_{\rm off}<\Theta_{\rm sup}\simeq67.591^\circ$, approached as $j_1=j_2\to\pm1/2$.
+- **Merger angles.** For $\delta^2<1$, the axial merger angle is $\Theta_{\rm ax}=2\arctan\sqrt{(1-\delta^2)/2}$, attaining its maximum of approximately $70.53^\circ$ at $j_1=-j_2$. The off-axis merger angle satisfies the sharp bound $\Theta_{\rm off}<\Theta_{\rm sup}\approx67.591^\circ$, approached as $j_1=j_2\to\pm1/2$.
 
 - **Ergosurface topology.** $S^3\sqcup S^3\to L(2,1)$ for a direct merger, and $S^3\sqcup S^3\to L(2,1)\sqcup(S^2\times S^1)\to L(2,1)$ when a cavity forms.
 
